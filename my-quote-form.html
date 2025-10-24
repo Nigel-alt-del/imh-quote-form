@@ -1,0 +1,887 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insure My Health - Get Your Free Quote</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #2c3c53;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #2980c3;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3c53;
+        }
+        
+        .logo span {
+            color: #2980c3;
+        }
+        
+        .tagline {
+            font-size: 14px;
+            color: #2980c3;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        
+        .contact-info {
+            text-align: right;
+            font-size: 14px;
+        }
+        
+        .contact-info a {
+            color: #2980c3;
+            text-decoration: none;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .form-container {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+        
+        .info-panel {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #2c3c53;
+            margin-bottom: 20px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        h2 {
+            color: #2c3c53;
+            margin-bottom: 15px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3c53;
+        }
+        
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .option {
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .option input {
+            display: none;
+        }
+        
+        .option label {
+            display: block;
+            padding: 12px 15px;
+            background: #f0f4f8;
+            border: 2px solid #e1e5eb;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+        
+        .option input:checked + label {
+            background: #2980c3;
+            color: white;
+            border-color: #2980c3;
+        }
+        
+        .option label:hover {
+            border-color: #2980c3;
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-back {
+            background: #f0f4f8;
+            color: #2980c3;
+        }
+        
+        .btn-back:hover {
+            background: #e1e5eb;
+        }
+        
+        .btn-next {
+            background: #2980c3;
+            color: white;
+        }
+        
+        .btn-next:hover {
+            background: #1e6aa8;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e1e5eb;
+            border-radius: 3px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: #2980c3;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .benefits-list {
+            list-style-type: none;
+            margin-bottom: 25px;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .benefits-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2980c3;
+            font-weight: bold;
+        }
+        
+        .info-text {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .contact-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .fca-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #666;
+            border-left: 3px solid #2980c3;
+        }
+        
+        .fca-info h3 {
+            color: #2c3c53;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #e1e5eb;
+            margin-top: 40px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .options {
+                flex-direction: column;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-info {
+                text-align: center;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <div class="logo">INSURE MY <span>HEALTH</span></div>
+                <div class="tagline">YOUR HEALTH IS OUR PRIORITY</div>
+            </div>
+            <div class="contact-info">
+                <div>Email: <a href="mailto:info@insuremyhealth.uk">info@insuremyhealth.uk</a></div>
+                <div>Web: <a href="https://insuremyhealth.uk" target="_blank">insuremyhealth.uk</a></div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="form-container">
+                <h1>GET STARTED WITH YOUR FREE QUOTE</h1>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                
+                <form id="quoteForm">
+                    <!-- Step 1 -->
+                    <div class="form-step active" id="step1">
+                        <div class="question">
+                            <div class="question-text">Do You Have an Existing Policy?</div>
+                            <div class="options">
+                                <div class="option">
+                                    <input type="radio" id="existing-yes" name="existing-policy" value="yes">
+                                    <label for="existing-yes">Yes</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" id="existing-no" name="existing-policy" value="no">
+                                    <label for="existing-no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back" disabled>BACK</button>
+                            <button type="button" class="btn btn-next" id="next1">NEXT</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 - Conditional: Manage existing policy -->
+                    <div class="form-step" id="step2-manage">
+                        <div class="question">
+                            <div class="question-text">Would you like us to manage your existing policy?</div>
+                            <div class="options">
+                                <div class="option">
+                                    <input type="radio" id="manage-yes" name="manage-policy" value="yes">
+                                    <label for="manage-yes">Yes</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" id="manage-no" name="manage-policy" value="no">
+                                    <label for="manage-no">No, I want a new quote</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back" id="back2-manage">BACK</button>
+                            <button type="button" class="btn btn-next" id="next2-manage">NEXT</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 - Contact details for policy management -->
+                    <div class="form-step" id="step3-contact">
+                        <div class="question">
+                            <div class="question-text">Please provide your contact details</div>
+                            <div class="contact-form">
+                                <div class="form-group">
+                                    <label for="contact-name">Full Name *</label>
+                                    <input type="text" id="contact-name" name="contact-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-email">Email Address *</label>
+                                    <input type="email" id="contact-email" name="contact-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-phone">Phone Number</label>
+                                    <input type="tel" id="contact-phone" name="contact-phone">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back" id="back3-contact">BACK</button>
+                            <button type="button" class="btn btn-next" id="next3-contact">SUBMIT</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 - Regular quote path -->
+                    <div class="form-step" id="step2">
+                        <div class="question">
+                            <div class="question-text">How many employees do you have?</div>
+                            <div class="options">
+                                <div class="option">
+                                    <input type="radio" id="employees-1-10" name="employees" value="1-10">
+                                    <label for="employees-1-10">1-10</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" id="employees-11-50" name="employees" value="11-50">
+                                    <label for="employees-11-50">11-50</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" id="employees-51-200" name="employees" value="51-200">
+                                    <label for="employees-51-200">51-200</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" id="employees-200+" name="employees" value="200+">
+                                    <label for="employees-200+">200+</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back" id="back2">BACK</button>
+                            <button type="button" class="btn btn-next" id="next2">NEXT</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="form-step" id="step3">
+                        <div class="question">
+                            <div class="question-text">What is your annual revenue?</div>
+                            <div class="options">
+                                <div class="option">
+                                    <input type="radio" id="revenue-0-500k" name="revenue" value="0-500k">
+                                    <label for="revenue-0-500k">Under £500k</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" id="revenue-500k-2m" name="revenue" value="500k-2m">
+                                    <label for="revenue-500k-2m">£500k - £2m</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" id="revenue-2m-10m" name="revenue" value="2m-10m">
+                                    <label for="revenue-2m-10m">£2m - £10m</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" id="revenue-10m+" name="revenue" value="10m+">
+                                    <label for="revenue-10m+">£10m+</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back" id="back3">BACK</button>
+                            <button type="button" class="btn btn-next" id="next3">NEXT</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="form-step" id="step4">
+                        <div class="question">
+                            <div class="question-text">What level of coverage are you interested in?</div>
+                            <div class="options">
+                                <div class="option">
+                                    <input type="radio" id="coverage-basic" name="coverage" value="basic">
+                                    <label for="coverage-basic">Basic</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" id="coverage-standard" name="coverage" value="standard">
+                                    <label for="coverage-standard">Standard</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" id="coverage-premium" name="coverage" value="premium">
+                                    <label for="coverage-premium">Premium</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" id="coverage-comprehensive" name="coverage" value="comprehensive">
+                                    <label for="coverage-comprehensive">Comprehensive</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back" id="back4">BACK</button>
+                            <button type="button" class="btn btn-next" id="next4">GET QUOTE</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Details Step for Quote -->
+                    <div class="form-step" id="step-contact">
+                        <div class="question">
+                            <div class="question-text">Almost done! Please provide your contact details</div>
+                            <div class="contact-form">
+                                <div class="form-group">
+                                    <label for="quote-name">Full Name *</label>
+                                    <input type="text" id="quote-name" name="quote-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="quote-email">Email Address *</label>
+                                    <input type="email" id="quote-email" name="quote-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="quote-phone">Phone Number</label>
+                                    <input type="tel" id="quote-phone" name="quote-phone">
+                                </div>
+                                <div class="form-group">
+                                    <label for="quote-company">Company Name</label>
+                                    <input type="text" id="quote-company" name="quote-company">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back" id="back-contact">BACK</button>
+                            <button type="button" class="btn btn-next" id="next-contact">GET MY QUOTE</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Results Step -->
+                    <div class="form-step" id="results">
+                        <div class="question">
+                            <div class="question-text">Thank You!</div>
+                            <div id="quoteResult">
+                                <!-- Results will be displayed here -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back" id="backResults">START OVER</button>
+                        </div>
+                    </div>
+                </form>
+                
+                <div class="fca-info">
+                    <h3>Important Information</h3>
+                    <p>Insure My Health is a trading style of Parkway Mortgages Ltd, an Appointed Representative of The Right Mortgage Ltd, which is authorised and regulated by the Financial Conduct Authority.</p>
+                    <p>Company Name: Parkway Mortgages Ltd | Place of Registration: England & Wales | Companies House Registration Number: 6748364</p>
+                    <p>Registered Office: 78 Castle Lane West, Bournemouth, Dorset, BH9 3JU</p>
+                    <p>The information contained in this website is subject to UK regulatory regime and is therefore intended for consumers based in the UK.</p>
+                </div>
+            </div>
+            
+            <div class="info-panel">
+                <h2>Get the right coverage for your business</h2>
+                
+                <ul class="benefits-list">
+                    <li>Evaluate benefits available for businesses</li>
+                    <li>Tailor plan levels to suit each employee</li>
+                    <li>Virtual GP access to improve diagnosis and treatment turnaround</li>
+                    <li>Mental health support</li>
+                </ul>
+                
+                <p class="info-text">
+                    You do not need to be a large business to offer your workforce private health insurance as a benefit. In fact, many owners of small and medium-sized enterprises (SME) are beginning to offer private health cover, and with good reasons the added security of speedy access to top-quality health care may keep employees motivated and loyal but also gets them back to work as soon as possible.
+                </p>
+                
+                <div class="fca-info">
+                    <h3>Why Choose Insure My Health?</h3>
+                    <p>We specialise in providing tailored health insurance solutions for businesses of all sizes. Our expert advisors will help you find the perfect coverage to protect your most valuable asset - your team.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2025 Insure My Health. All rights reserved.</p>
+            <p>insuremyhealth.uk | info@insuremyhealth.uk</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form navigation elements
+            const steps = document.querySelectorAll('.form-step');
+            const progressBar = document.getElementById('progress');
+            
+            // Form data storage
+            const formData = {
+                existingPolicy: '',
+                managePolicy: '',
+                employees: '',
+                revenue: '',
+                coverage: '',
+                contactName: '',
+                contactEmail: '',
+                contactPhone: '',
+                companyName: ''
+            };
+            
+            // Update progress bar
+            function updateProgress(currentStep, totalSteps) {
+                const progressPercentage = ((currentStep - 1) / totalSteps) * 100;
+                progressBar.style.width = `${progressPercentage}%`;
+            }
+            
+            // Navigate to step
+            function goToStep(stepId) {
+                steps.forEach(step => step.classList.remove('active'));
+                document.getElementById(stepId).classList.add('active');
+            }
+            
+            // Collect form data
+            function collectFormData() {
+                formData.existingPolicy = document.querySelector('input[name="existing-policy"]:checked')?.value || '';
+                formData.managePolicy = document.querySelector('input[name="manage-policy"]:checked')?.value || '';
+                formData.employees = document.querySelector('input[name="employees"]:checked')?.value || '';
+                formData.revenue = document.querySelector('input[name="revenue"]:checked')?.value || '';
+                formData.coverage = document.querySelector('input[name="coverage"]:checked')?.value || '';
+                formData.contactName = document.getElementById('contact-name')?.value || document.getElementById('quote-name')?.value || '';
+                formData.contactEmail = document.getElementById('contact-email')?.value || document.getElementById('quote-email')?.value || '';
+                formData.contactPhone = document.getElementById('contact-phone')?.value || document.getElementById('quote-phone')?.value || '';
+                formData.companyName = document.getElementById('quote-company')?.value || '';
+            }
+            
+            // Send email using EmailJS
+            function sendEmail() {
+                collectFormData();
+                
+                // Prepare email content
+                const emailData = {
+                    service_id: 'YOUR_SERVICE_ID', // You'll get this from EmailJS
+                    template_id: 'YOUR_TEMPLATE_ID', // You'll get this from EmailJS
+                    user_id: 'YOUR_USER_ID', // You'll get this from EmailJS
+                    template_params: {
+                        'existing_policy': formData.existingPolicy,
+                        'manage_policy': formData.managePolicy,
+                        'employees': formData.employees,
+                        'revenue': formData.revenue,
+                        'coverage': formData.coverage,
+                        'contact_name': formData.contactName,
+                        'contact_email': formData.contactEmail,
+                        'contact_phone': formData.contactPhone,
+                        'company_name': formData.companyName,
+                        'to_email': 'info@insuremyhealth.uk',
+                        'subject': 'New Insurance Quote Request'
+                    }
+                };
+                
+                // Send email using EmailJS
+                fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(emailData)
+                })
+                .then(response => {
+                    if (response.ok) {
+                        console.log('Email sent successfully!');
+                        return true;
+                    } else {
+                        console.error('Failed to send email.');
+                        return false;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error sending email:', error);
+                    return false;
+                });
+                
+                // Fallback: Open default email client (if EmailJS fails or isn't configured)
+                const subject = 'New Insurance Quote Request';
+                const body = `
+New Insurance Inquiry:
+----------------------
+Existing Policy: ${formData.existingPolicy}
+Manage Policy: ${formData.managePolicy}
+Employees: ${formData.employees}
+Revenue: ${formData.revenue}
+Coverage Level: ${formData.coverage}
+Contact Name: ${formData.contactName}
+Contact Email: ${formData.contactEmail}
+Contact Phone: ${formData.contactPhone}
+Company: ${formData.companyName}
+                `;
+                
+                const mailtoLink = `mailto:info@insuremyhealth.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                window.location.href = mailtoLink;
+                
+                return true;
+            }
+            
+            // Generate quote based on form data
+            function generateQuote() {
+                collectFormData();
+                
+                // Simple quote calculation
+                let basePrice = 0;
+                
+                switch(formData.employees) {
+                    case '1-10': basePrice = 1500; break;
+                    case '11-50': basePrice = 5000; break;
+                    case '51-200': basePrice = 15000; break;
+                    case '200+': basePrice = 35000; break;
+                    default: basePrice = 0;
+                }
+                
+                switch(formData.coverage) {
+                    case 'basic': basePrice *= 0.8; break;
+                    case 'standard': basePrice *= 1; break;
+                    case 'premium': basePrice *= 1.3; break;
+                    case 'comprehensive': basePrice *= 1.7; break;
+                }
+                
+                // Display the quote
+                const quoteResult = document.getElementById('quoteResult');
+                
+                if (formData.managePolicy === 'yes') {
+                    quoteResult.innerHTML = `
+                        <div class="success-message">
+                            <p>Thank you, ${formData.contactName}!</p>
+                            <p>We've received your request to manage your existing policy.</p>
+                            <p>Our team will contact you at ${formData.contactEmail} within 24 hours to discuss your requirements.</p>
+                        </div>
+                    `;
+                } else {
+                    quoteResult.innerHTML = `
+                        <p>Based on your information, we recommend our <strong>${formData.coverage.charAt(0).toUpperCase() + formData.coverage.slice(1)}</strong> plan.</p>
+                        <p style="margin: 15px 0; font-size: 24px; color: #2980c3;"><strong>£${basePrice.toLocaleString()}</strong> per year</p>
+                        <p>This includes:</p>
+                        <ul class="benefits-list" style="margin-top: 10px;">
+                            <li>Comprehensive health coverage for ${formData.employees} employees</li>
+                            <li>Virtual GP access 24/7</li>
+                            <li>Mental health support services</li>
+                            <li>Fast-track specialist appointments</li>
+                        </ul>
+                        <div class="success-message" style="margin-top: 20px;">
+                            <p>Your quote has been sent to ${formData.contactEmail}</p>
+                            <p>Our team will contact you shortly to discuss next steps.</p>
+                        </div>
+                    `;
+                }
+                
+                // Send email
+                sendEmail();
+            }
+            
+            // Event listeners for navigation
+            
+            // Step 1 -> Conditional step based on answer
+            document.getElementById('next1').addEventListener('click', function() {
+                const existingPolicy = document.querySelector('input[name="existing-policy"]:checked');
+                if (existingPolicy) {
+                    if (existingPolicy.value === 'yes') {
+                        goToStep('step2-manage');
+                        updateProgress(2, 4);
+                    } else {
+                        goToStep('step2');
+                        updateProgress(2, 6);
+                    }
+                } else {
+                    alert('Please select an option to continue.');
+                }
+            });
+            
+            // Step 2 Manage -> Contact details or regular quote path
+            document.getElementById('next2-manage').addEventListener('click', function() {
+                const managePolicy = document.querySelector('input[name="manage-policy"]:checked');
+                if (managePolicy) {
+                    if (managePolicy.value === 'yes') {
+                        goToStep('step3-contact');
+                        updateProgress(3, 4);
+                    } else {
+                        goToStep('step2');
+                        updateProgress(2, 6);
+                    }
+                } else {
+                    alert('Please select an option to continue.');
+                }
+            });
+            
+            // Contact details for policy management -> Submit
+            document.getElementById('next3-contact').addEventListener('click', function() {
+                const name = document.getElementById('contact-name').value;
+                const email = document.getElementById('contact-email').value;
+                
+                if (name && email) {
+                    generateQuote();
+                    goToStep('results');
+                    progressBar.style.width = '100%';
+                } else {
+                    alert('Please fill in all required fields.');
+                }
+            });
+            
+            // Regular quote path steps
+            document.getElementById('next2').addEventListener('click', function() {
+                if (document.querySelector('input[name="employees"]:checked')) {
+                    goToStep('step3');
+                    updateProgress(3, 6);
+                } else {
+                    alert('Please select an option to continue.');
+                }
+            });
+            
+            document.getElementById('next3').addEventListener('click', function() {
+                if (document.querySelector('input[name="revenue"]:checked')) {
+                    goToStep('step4');
+                    updateProgress(4, 6);
+                } else {
+                    alert('Please select an option to continue.');
+                }
+            });
+            
+            document.getElementById('next4').addEventListener('click', function() {
+                if (document.querySelector('input[name="coverage"]:checked')) {
+                    goToStep('step-contact');
+                    updateProgress(5, 6);
+                } else {
+                    alert('Please select an option to continue.');
+                }
+            });
+            
+            document.getElementById('next-contact').addEventListener('click', function() {
+                const name = document.getElementById('quote-name').value;
+                const email = document.getElementById('quote-email').value;
+                
+                if (name && email) {
+                    generateQuote();
+                    goToStep('results');
+                    progressBar.style.width = '100%';
+                } else {
+                    alert('Please fill in all required fields.');
+                }
+            });
+            
+            // Back buttons
+            document.getElementById('back2-manage').addEventListener('click', function() {
+                goToStep('step1');
+                updateProgress(1, 4);
+            });
+            
+            document.getElementById('back3-contact').addEventListener('click', function() {
+                goToStep('step2-manage');
+                updateProgress(2, 4);
+            });
+            
+            document.getElementById('back2').addEventListener('click', function() {
+                if (formData.existingPolicy === 'yes') {
+                    goToStep('step2-manage');
+                    updateProgress(2, 4);
+                } else {
+                    goToStep('step1');
+                    updateProgress(1, 6);
+                }
+            });
+            
+            document.getElementById('back3').addEventListener('click', function() {
+                goToStep('step2');
+                updateProgress(2, 6);
+            });
+            
+            document.getElementById('back4').addEventListener('click', function() {
+                goToStep('step3');
+                updateProgress(3, 6);
+            });
+            
+            document.getElementById('back-contact').addEventListener('click', function() {
+                goToStep('step4');
+                updateProgress(4, 6);
+            });
+            
+            document.getElementById('backResults').addEventListener('click', function() {
+                // Reset form
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                });
+                document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"]').forEach(input => {
+                    input.value = '';
+                });
+                goToStep('step1');
+                updateProgress(1, 6);
+            });
+            
+            // Initialize progress bar
+            updateProgress(1, 6);
+        });
+    </script>
+    
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        // Initialize EmailJS with your public key
+        // You'll get this from https://www.emailjs.com/
+        // emailjs.init("YOUR_PUBLIC_KEY");
+    </script>
+</body>
+</html>
